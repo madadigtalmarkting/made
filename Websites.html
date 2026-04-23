@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+ <title>made</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+/* ===== أساسيات مهمة ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* يمنع السحب يمين وشمال */
+html, body{
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+/* يخلي الصور والفيديو متجاوبة */
+img, video, iframe{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+/* يخلي أي عنصر يحترم عرض الشاشة */
+section, div{
+  max-width:100%;
+}
+
+/* ===== نظام مرن تلقائي ===== */
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+/* عناصر جوا الكونتينر */
+.container > *{
+  flex:1 1 300px; /* 👈 سحر الموبايل */
+}
+
+/* ===== موبايل ===== */
+@media(max-width:768px){
+
+  h1{
+    font-size:22px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+
+  p{
+    font-size:14px;
+  }
+
+  .container{
+    flex-direction:column;
+  }
+
+}
+/* إخفاء الماوس الطبيعي */
+body{
+  cursor:none;
+}
+
+/* الدائرة الكبيرة */
+.cursor{
+  width:40px;
+  height:40px;
+  border:2px solid #00cfc8;
+  border-radius:50%;
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  transition:0.15s ease;
+  z-index:9999;
+  animation:spin 4s linear infinite;
+}
+
+/* النقطة الصغيرة */
+.cursor-dot{
+  width:8px;
+  height:8px;
+  background:#00cfc8;
+  border-radius:50%;
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* تكبير عند الـ hover */
+.hover-effect{
+  transform:scale(1.8);
+  background:rgba(0,207,200,0.1);
+}
+
+/* دوران */
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+/* ===== أساسيات ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Tajawal', sans-serif;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+    background:#0b1220;
+  box-shadow:0 5px 20px rgb(0, 0, 0);
+}
+
+/* ===== اللوجو ===== */
+.logo img{
+  height:28px;
+}
+
+/* ===== النص ===== */
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:18px;
+}
+
+nav ul li{
+  position:relative;
+}
+
+nav ul li a{
+  color:rgb(0, 0, 0);
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+}
+
+/* ===== Dropdown خدمات ===== */
+.dropdown{
+  position:absolute;
+  top:100%;
+  right:0;
+
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+
+  width:260px;
+  border-radius:10px;
+  padding:10px;
+
+  display:none;
+  flex-direction:column;
+  gap:8px;
+}
+
+.dropdown h4{
+  color:#0b0b0b;
+  font-size:13px;
+  margin-top:5px;
+}
+
+.dropdown a{
+  color:#050505;
+  font-size:13px;
+  padding:4px;
+  text-decoration:none;
+}
+
+.dropdown a:hover{
+  background:rgba(255,255,255,0.1);
+  border-radius:5px;
+}
+
+nav ul li:hover .dropdown{
+  display:flex;
+}
+
+/* ===== لغة ===== */
+.lang{
+  position:relative;
+  color:rgb(255, 255, 255);
+  cursor:pointer;
+  font-size:14px;
+}
+
+.lang-box{
+  display:none;
+  position:absolute;
+  top:100%;
+  right:0;
+
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+
+  min-width:120px;
+}
+
+.lang-box a{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:8px;
+  text-decoration:none;
+  color:black;
+  font-size:13px;
+}
+
+.lang:hover .lang-box{
+  display:block;
+}
+
+/* ===== زرار ===== */
+.btn {
+  padding: 12px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(45deg, #2FAF9B,
+    #2D8FB0,
+    #1E3A8A ); /* مزيج 3 ألوان */
+  transition: transform 0.3s ease;
+
+}
+/* ===== الروابط الأساسية ===== */
+nav ul li a{
+  color:rgb(255, 255, 255);
+  text-decoration:none;
+  font-weight:600;
+  padding:5px 8px;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+/* Hover للصفحات الأساسية */
+nav ul li a:hover{
+  background:rgba(0,0,0,0.25);
+  color:#6dfff0;   /* لون مختلف */
+}
+
+/* ===== Dropdown (الخدمات الداخلية) ===== */
+.dropdown a{
+  color:#ddd;
+  text-decoration:none;
+  font-size:13px;
+  padding:5px;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+/* Hover للخدمات (تركواز) */
+.dropdown a:hover{
+  color:#00d2d3;
+  transform:translateX(-4px);
+  background:rgba(255,255,255,0.1);
+}
+
+/* ===== عناوين الأقسام داخل الخدمات ===== */
+.dropdown h3{
+  color:#00d2d3;
+  font-size:13px;
+  margin:8px 0 3px;
+}
+
+/* ===== وسط المنيو ===== */
+.center ul{
+  display:flex;
+  gap:15px;
+}
+
+/* ===== left/right ===== */
+.left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.lang-box a img{
+  width:18px;
+  height:12px;
+  object-fit:cover;
+  border-radius:2px;
+}
+/* ===== Responsive ===== */
+/* زرار المينيو */
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+  z-index:1001;
+}
+
+/* موبايل */
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .nav{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:75%;
+    height:100%;
+    background:#0b0b0b;
+    transition:0.4s;
+    padding:20px;
+    z-index:1000;
+  }
+
+  .nav.active{
+    right:0;
+  }
+
+  .nav ul{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .nav ul li a{
+    color:white;
+    font-size:18px;
+  }
+
+  /* Dropdown */
+  .dropdown{
+    position:static;
+    background:#111;
+    display:none;
+    padding:10px;
+    border-radius:10px;
+  }
+
+  .has-dropdown.active .dropdown{
+    display:block;
+  }
+}
+.blog{
+  padding:80px 20px;
+  text-align:center;
+  background:#fff; /* 👈 خلفية بيضاء */
+  overflow:hidden;
+  color:#000;
+}
+
+/* الهيدر */
+.blog-header .badge{
+  display:inline-block;
+  background:#00cfc8;
+  color:#000;
+  padding:10px 25px;
+  border-radius:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.blog-header h2{
+  font-size:28px;
+  font-weight:900;
+  color:hsl(180, 100%, 13%);
+}
+
+/* السلايدر */
+.blog-slider{
+  overflow:hidden;
+  width:100%;
+  margin-top:40px;
+}
+
+/* الحركة */
+.blog-track{
+  display:flex;
+  gap:20px;
+  width:max-content;
+  animation:move 15s linear infinite;
+}
+
+/* الكارت */
+.blog-card{
+  min-width:250px; /* 👈 5 كروت جنب بعض */
+  background:hsl(184, 100%, 23%);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgb(255, 255, 255);
+  color:#fff;
+  flex-shrink:0;
+}
+
+.blog-card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.blog-card .info{
+  padding:15px;
+}
+
+.blog-card span{
+  color:#00cfc8;
+  font-size:14px;
+}
+
+.blog-card p{
+  margin-top:10px;
+  color:#fff;
+}
+
+.arrows-circle button:hover{
+  transform:scale(1.1);
+  box-shadow:0 10px 20px rgba(0,207,200,0.3);
+}
+/* حركة مستمرة */
+@keyframes move{
+  0%{
+    transform:translateX(0);
+  }
+  100%{
+    transform:translateX(-50%);
+  }
+}
+
+/* ===================== */
+/* 📱 Responsive */
+/* ===================== */
+
+@media(max-width:768px){
+  .blog-card{
+    min-width:200px;
+  }
+
+  .blog-header h2{
+    font-size:22px;
+  }
+}
+
+@media(max-width:480px){
+  .blog-card{
+    min-width:180px;
+  }
+
+  .blog-header h2{
+    font-size:18px;
+  }
+}
+
+.contact{
+  background:#0b1220; /* كحلي غامق */
+  padding:100px 20px;
+  color:#fff;
+
+  display:flex;
+  justify-content:flex-start; /* 👈 كله على اليمين */
+  align-items:center;
+}
+
+/* المحتوى */
+.contact-content{
+  max-width:600px;
+
+  /* 👇 تأكيد أنه يمين */
+  text-align:right;
+  direction:rtl;
+}
+
+/* H6 */
+.contact-content h6{
+  color:#00cfc8;
+  font-size:14px;
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+
+/* H1 */
+.contact-content h1{
+  font-size:34px;
+  font-weight:900;
+  line-height:1.5;
+  margin-bottom:25px;
+}
+
+/* الزرار */
+.contact-btn{
+  display:inline-block;
+  padding:12px 25px;
+  background:linear-gradient(90deg,#00cfc8,#2f80ff);
+  color:#000;
+  font-weight:700;
+  border-radius:30px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.contact-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,207,200,0.3);
+}
+
+/* 📱 موبايل */
+@media(max-width:768px){
+  .contact{
+    justify-content:flex-end;
+  }
+
+  .contact-content h1{
+    font-size:24px;
+  }
+}
+
+
+
+
+.footer{
+  background:#0b1220;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  padding:60px 40px;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+/* يمين */
+.footer-right{
+  flex:1;
+  min-width:250px;
+}
+
+.logo{
+  width:120px;
+  margin-bottom:15px;
+}
+
+.contact-info p{
+  margin:8px 0;
+  color:#cfd8e3;
+}
+
+/* السوشيال */
+.social{
+  text-align:center;
+  margin-top:20px;
+}
+
+.social h3{
+  color:#00d2d3;
+  margin-bottom:10px;
+}
+
+.social a{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  margin:5px;
+  font-size:18px;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+/* ألوان كل منصة */
+.social .fb{background:#1877f2;}
+.social .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);}
+.social .tt{background:#000;}
+.social .li{background:#0a66c2;}
+.social .yt{background:#ff0000;}
+
+/* hover */
+.social a:hover{
+  transform:translateY(-5px) scale(1.1);
+  filter:brightness(1.2);
+}
+
+/* وسط */
+.footer-center{
+  flex:1;
+  min-width:250px;
+}
+
+.footer-center h3{
+  color:#00cfc8;
+  margin-bottom:15px;
+}
+
+.footer-center ul{
+  list-style:none;
+  padding:0;
+}
+
+.footer-center ul li{
+  margin:8px 0;
+  color:#cfd8e3;
+}
+
+/* شمال */
+.footer-left{
+  flex:1;
+  min-width:250px;
+}
+
+.footer-left h3,
+.footer-left h4{
+  color:#00cfc8;
+  margin-bottom:10px;
+}
+
+.footer-left p{
+  color:#cfd8e3;
+  margin-bottom:10px;
+}
+ul li a{
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+ul li a:hover{
+  color: #2FAF9B; /* تركوازي */
+}
+/* 📱 موبايل */
+@media(max-width:768px){
+  .footer{
+    flex-direction:column;
+    text-align:center;
+    align-items:center;
+  }
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* الفيديو */
+.hero video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  min-width:100%;
+  min-height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+/* طبقة شفافة */
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:1;
+}
+
+/* المحتوى */
+.content{
+  position:relative;
+  z-index:2;
+  color:#fff;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 10%;
+  max-width:900px;
+}
+
+h1{
+  font-size:42px;
+  line-height:1.4;
+  margin-bottom:20px;
+}
+
+p{
+  font-size:18px;
+  color:#ccc;
+  margin-bottom:30px;
+  line-height:1.8;
+}
+
+
+.work-btn{
+  display:inline-block;
+  background:#00bcd4; /* اللون اللي عايزاه */
+  color:white;
+  padding:12px 25px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  transition:0.3s;
+}
+
+.work-btn:hover{
+  background:#0097a7;
+  transform:scale(1.05);
+}
+/* موبايل */
+@media(max-width:768px){
+  h1{font-size:28px;}
+  p{font-size:14px;}
+  .content{padding:0 20px;}
+}
+
+
+/* القسم الرئيسي */
+.section{
+  background:white;
+  margin:50px auto;
+  width:90%;
+  padding:40px;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* الشكل البيضاوي */
+.oval{
+  position:absolute;
+  right:-120px;
+  top:20px;
+  width:350px;
+  height:250px;
+  background:#20c997;
+  border-radius:50%;
+  opacity:0.15;
+}
+
+/* العنوان */
+.header{
+  text-align:right;
+  position:relative;
+  z-index:2;
+}
+
+.header h1{
+  margin:0;
+  font-size:28px;
+}
+
+.header p{
+  margin-top:10px;
+  color:hsl(0, 0%, 11%);
+  max-width:600px;
+}
+
+/* الباقات */
+.packages{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+/* الكارت */
+.card{
+  background:white;
+  width:300px;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 0 15px rgba(0,0,0,0.1);
+  transition:0.4s;
+  text-align:right;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  background:#20c997;
+  color:white;
+}
+
+/* العنوان داخل الكارت */
+.card h2{
+  margin:0;
+  font-size:20px;
+}
+
+.price{
+  color:#20c997;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.card:hover .price{
+  color:white;
+}
+
+/* التفاصيل */
+.card ul{
+  padding-right:18px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* الزر */
+.card a{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 15px;
+  background:#20c997;
+  color:white;
+  text-decoration:none;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.card:hover a{
+  background:white;
+  color:#20c997;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px){
+
+  .section{
+    width:95%;
+    padding:20px;
+  }
+
+  .header{
+    text-align:center;
+  }
+
+  .packages{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .card{
+    width:90%;
+  }
+
+  .oval{
+    width:250px;
+    height:180px;
+    right:-80px;
+  }
+}
+
+@media (max-width: 480px){
+
+  .header h1{
+    font-size:22px;
+  }
+
+  .card{
+    padding:15px;
+  }
+
+  .card ul{
+    font-size:13px;
+  }
+}
+
+
+
+/* القسم */
+.section{
+  position:relative;
+  padding:60px 20px;
+  overflow:hidden;
+}
+
+/* الشكل في النص */
+.shape{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:300px;
+  height:300px;
+  background:#20c997;
+  border-radius:50%;
+  opacity:0.15;
+}
+
+/* العنوان */
+h1{
+  text-align:center;
+  margin:10px 0;
+}
+
+/* الفقرة */
+p{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 40px auto;
+  color:#101010;
+  line-height:1.8;
+}
+
+/* الشبكة */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* المربع */
+.box{
+  background:hsl(171, 100%, 25%);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  transition:0.4s;
+  cursor:pointer;
+}
+
+.box:hover{
+  background:#20c997;
+  transform:translateY(-8px);
+  color:#000;
+}
+
+/* الايقونة */
+.icon{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+/* النص داخل المربع */
+.box p{
+  font-size:14px;
+  color:inherit;
+}
+
+/* ===== responsive ===== */
+
+@media(max-width:992px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  h1{
+    font-size:20px;
+  }
+
+  .shape{
+    width:200px;
+    height:200px;
+  }
+}
+
+
+/* ===== القسم المعزول ===== */
+.ak-section{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:60px 40px;
+  flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+
+/* الشكل البيضاوي */
+.ak-section .shape{
+  position:absolute;
+  right:-120px;
+  top:50px;
+  width:350px;
+  height:300px;
+  background:#20c997;
+  border-radius:50%;
+  opacity:0.15;
+  animation: floatShape 6s ease-in-out infinite;
+}
+
+/* حركة بسيطة للشكل */
+@keyframes floatShape{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-15px); }
+}
+
+/* اليمين */
+.ak-section .right{
+  width:45%;
+  position:relative;
+  z-index:2;
+  text-align:right;
+}
+
+.ak-section .right h1{
+  margin:10px 0;
+}
+
+.ak-section .right p{
+  color:#000;
+  line-height:1.8;
+}
+
+/* زرار */
+.ak-section .btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 20px;
+  background:#20c997;
+  color:black;
+  text-decoration:none;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.ak-section .btn:hover{
+  background:#fff;
+}
+
+/* الشمال */
+.ak-section .left{
+  width:45%;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  position:relative;
+  z-index:2;
+}
+
+/* المربعات */
+.ak-section .box{
+  background:hsl(165, 95%, 26%);
+  padding:20px;
+  border-radius:15px;
+  transition:0.4s;
+  text-align:center;
+  cursor:pointer;
+}
+
+/* Hover تأثير خاص */
+.ak-section .box:hover{
+  background:#20c997;
+  color:black;
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* الرقم */
+.ak-section .box h2{
+  margin:0;
+  font-size:22px;
+  color:#20c997;
+}
+
+.ak-section .box:hover h2{
+  color:black;
+}
+
+.ak-section .box h3{
+  margin:8px 0;
+  font-size:16px;
+}
+
+.ak-section .box p{
+  font-size:13px;
+  line-height:1.6;
+  color:inherit;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .ak-section{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .ak-section .right,
+  .ak-section .left{
+    width:100%;
+  }
+
+  .ak-section .left{
+    margin-top:30px;
+  }
+}
+
+
+/* ===== Section معزولة ===== */
+.ak-clients-section{
+  padding:60px 20px;
+  text-align:center;
+  font-family:Arial, sans-serif;
+}
+
+/* العنوان */
+.ak-clients-section h1{
+  margin-bottom:40px;
+  font-size:24px;
+  color:#111;
+}
+
+/* الحاوية */
+.ak-clients-grid{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* المربعات */
+.ak-client-box{
+  width:280px;
+  background:#f7f7f7;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+  text-align:center;
+}
+
+/* Hover */
+.ak-client-box:hover{
+  transform:translateY(-8px);
+  background:#20c997;
+  color:white;
+}
+
+/* النص الكبير */
+.ak-client-text{
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+/* اسم العميل */
+.ak-client-name{
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .ak-client-box{
+    width:90%;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<header>
+  <!-- لوجو -->
+  <div class="logo">
+    <img src="Asset 1.png">
+  </div>
+
+  <!-- منيو -->
+<div class="menu-toggle">☰</div>
+  <nav class="nav">
+    <ul>
+
+      <li><a href="index1.html">الرئيسية</a></li>
+      <li><a href="about1.html">من نحن</a></li>
+
+    <!-- خدمات -->
+      <li class="has-dropdown">
+        <a href="#">خدماتنا</a>
+
+        <div class="dropdown">
+
+          <div class="group">
+            <h3 style="color:#00d2d3; text-decoration:none;" > التسويق الرقمي</a></h3>
+            <a href="AccountManagement.html">إدارة الحسابات السوشيال ميديا</a><br>
+          
+            <a href="VisualProduction.html">الإنتاج البصري</a><br>
+          </div>
+
+          <hr>
+
+          <div class="group">
+            <h3 style="color:#00d2d3; text-decoration:none;" > برامجه</a></h3>
+            <a href="Websites.html">المواقع</a><br>
+            <a href="Stores.html">المتاجر</a><br>
+            <a href="Apps.html">التطبيقات</a><br>
+            <a href="Cybersecurity.html">االامن السيبراني</a><br>
+          </div>
+
+          <hr>
+
+          <div class="group">
+          <h3 style="color:#00d2d3; text-decoration:none;">التصميم </a></h3> 
+           <a href="graphic.html"> تصميم جرافييك</a><br> 
+           <a href="visual.html">الهوية البصرية</a><br>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="portfolio.html">أعمالنا</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+
+    </ul>
+  </nav>
+
+<div class="left">
+<div class="lang">
+    <span>AR ▼</span>
+
+    <div class="lang-box">
+      <a href="portfolio.html">
+        <div>
+          <img src="https://flagcdn.com/eg.svg">
+          العربية
+        </div>
+      </a>
+      <a href="en/index.html">
+        <div>
+          <img src="https://flagcdn.com/us.svg">
+          English
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="btn" style="color:#f9fcfc; text-decoration:none;" >
+    <a href="contact.html">ابدأ الآن</a>
+  </div>
+</div>
+</header>
+
+<div class="hero">
+
+  <!-- الفيديو -->
+  <video autoplay muted loop>
+    <source src="120.mp4" type="video/mp4">
+  </video>
+
+  <!-- طبقة شفافة -->
+  <div class="overlay"></div>
+
+  <!-- النص -->
+  <div class="content">
+    <h1>موقعك مش مجرد واجهة — <br>
+        ده البيزنس بتاعك أونلاين</h1>
+
+    <p>
+    في مدي إحنا مش بنعمل ديكور، إحنا بنبني أداة بتجيب فلوس. تصميم الموقع عندنا<br>
+     مش مجرد ترتيب صور وكلام، لكنه الأساس اللي بيتبني عليه نجاحك.
+    </p>
+<a href="contact.html" class="work-btn"> ابدا مشروعك</a>
+
+  </div>
+
+</div>
+
+
+
+<div class="section">
+
+  <div class="oval"></div>
+
+  <!-- العنوان -->
+  <div class="header">
+    <h1>اختر الباقة المناسبة لأعمالك</h1>
+    <p>
+      هنوفر لك باقات متنوعة تناسب جميع احتياجاتك، من الشركات الناشئة إلى المؤسسات الكبرى،
+      كل باقة مصممة بعناية لتحقيق أفضل نتيجة بأعلى جودة.
+    </p>
+  </div>
+
+  <!-- الباقات -->
+  <div class="packages">
+
+    <!-- FOUNDATION -->
+    <div class="card">
+      <h2>01 - FOUNDATION</h2>
+      <div class="price">EGP 3,000</div>
+   <p style="color:hsl(0, 0%, 14%);">
+مثالية للشركات الناشئة اللي محتاجة 
+حضور قوي على الإنترنت
+</p>
+
+      <ul>
+        <li>صفحة واحدة احترافية</li>
+        <li>Static HTML5 / CSS3</li>
+        <li>5 GB SSD مساحة تخزين</li>
+        <li>نقل بيانات غير محدود</li>
+        <li>بريد إلكتروني احترافي</li>
+        <li>SSL مجاني</li>
+        <li>دومين مجاني سنة</li>
+        <li>1GB DDR4 ECC ذاكرة</li>
+      </ul>
+
+      <a href="contact.html">اختيار الباقة</a>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="card">
+      <h2>02 - BUSINESS</h2>
+      <div class="price">EGP 5,000</div>
+      <p style="color:hsl(0, 0%, 14%);">للشركات اللي بتكبر وعايزة عرض احترافي للخدمات</p>
+
+      <ul>
+        <li>6 صفحات متكاملة</li>
+        <li>Static HTML5 / CSS3</li>
+        <li>10 GB SSD مساحة تخزين</li>
+        <li>نقل بيانات غير محدود</li>
+        <li>5 حسابات بريد إلكتروني</li>
+        <li>SSL مجاني</li>
+        <li>دومين مجاني سنة</li>
+        <li>2GB DDR4 ECC ذاكرة</li>
+      </ul>
+
+      <a href="contact.html">اختيار الباقة</a>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div class="card">
+      <h2>03 - ENTERPRISE</h2>
+      <div class="price">EGP 7,500</div>
+      <p style="color:hsl(0, 0%, 14%);">الحل الأمثل للشركات الكبيرة والمتاجر الاحترافية</p>
+
+      <ul>
+        <li>10 صفحات احترافية</li>
+        <li>WordPress ديناميك</li>
+        <li>25 GB SSD مساحة تخزين</li>
+        <li>نقل بيانات غير محدود</li>
+        <li>15 حساب بريد إلكتروني</li>
+        <li>SEO Optimized</li>
+        <li>لوحة تحكم كاملة</li>
+        <li>SSL + دومين مجاني</li>
+        <li>2.5GB DDR4 ECC ذاكرة</li>
+      </ul>
+
+      <a href="contact.html">اختيار الباقة</a>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="section">
+
+  <div class="shape"></div>
+
+  <h1>مميزات تصميم المواقع</h1>
+
+  <h1>ليه تختار مدي لتصميم موقعك؟</h1>
+
+  <p>
+    موقعك مش مجرد تصميم — ده أداة بيع وتسويق شغالة 24/7
+  </p>
+
+  <div class="grid">
+
+    <div class="box">
+      <div class="icon">🎨</div>
+      <p>نختار الألوان اللي تعكس هوية علامتك التجارية وتحفز العملاء على اتخاذ القرار</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">✨</div>
+      <p>بدون تعقيد — تصميم واضح يوصل رسالتك بسهولة</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">⚡</div>
+      <p>كل ثانية مهمة — مواقع سريعة عشان ما تخسرش عملاء</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">📱</div>
+      <p>أكتر من 70% من الزوار من الموبايل — تصميم متجاوب</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🔗</div>
+      <p>ربط السوشيال ميديا لزيادة التفاعل</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🌐</div>
+      <p>دومين مميز يعكس اسم شركتك</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🔒</div>
+      <p>شهادة SSL مجانية لحماية بيانات العملاء</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">📧</div>
+      <p>بريد إلكتروني باسم شركتك</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🧩</div>
+      <p>لوحة تحكم سهلة بدون خبرة تقنية</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🚀</div>
+      <p>موقعك يظهر في نتائج جوجل الأولى  </p>
+    </div>
+
+    <div class="box">
+      <div class="icon">📊</div>
+      <p>متابعة إحصائيات الزوار والتفاعل</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🖥️</div>
+      <p>سيرفرات سريعة تعمل 24/7</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">💻</div>
+      <p>برمجة احترافية للتطوير المستقبلي</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">🛡️</div>
+      <p>نسخ احتياطي لحماية البيانات</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">💰</div>
+      <p>أسعار تنافسية وعروض سنوية</p>
+    </div>
+
+    <div class="box">
+      <div class="icon">👨‍💻</div>
+      <p>فريق دعم جاهز لأي مساعدة</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="ak-section">
+
+  <div class="shape"></div>
+
+  <!-- اليمين -->
+  <div class="right">
+
+    <h3>لماذا نحن مختلفون؟</h3>
+
+    <h1>مدي  — لغة الأرقام</h1>
+
+    <p>
+      التصميم بالنسبة لنا ليس مجرد شكل جمالي، بل هو تأثير ملموس ونتائج قابلة للقياس.
+      إليك كيف نصنع الفرق.
+    </p>
+
+    <a class="btn" href="contact.html">ابدأ مشروعك</a>
+
+  </div>
+
+  <!-- الشمال -->
+  <div class="left">
+
+    <div class="box">
+      <h2>+100</h2>
+      <h3>مشاريع مكتملة</h3>
+      <p>قمنا بتنفيذ أكثر من 100 مشروع ناجح يجمع بين الجمال والوظيفة</p>
+    </div>
+
+    <div class="box">
+      <h2>80%</h2>
+      <h3>زيادة في التفاعل</h3>
+      <p>ساهمنا في رفع معدلات التفاعل لعملائنا بنسبة تصل إلى 80%</p>
+    </div>
+
+    <div class="box">
+      <h2>+40</h2>
+      <h3>مواقع مصممة</h3>
+      <p>صممنا وطورنا أكثر من 40 موقعاً إلكترونياً احترافياً ومتجاوباً</p>
+    </div>
+
+    <div class="box">
+      <h2>95%</h2>
+      <h3>رضا العملاء</h3>
+      <p>نفتخر بنسبة رضا عالية بفضل الجودة والدعم المستمر</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="ak-clients-section">
+
+  <h1>نعتز بثقة عملائنا، ونفخر بقصص نجاحهم</h1>
+
+  <div class="ak-clients-grid">
+
+    <div class="ak-client-box">
+      <div class="ak-client-text">
+        تجربة رائعة مع فريق احترافي فهم احتياجاتنا وقدم لنا موقع يفوق التوقعات من حيث التصميم والسرعة.
+      </div>
+      <div class="ak-client-name">— شركة Alpha</div>
+    </div>
+
+    <div class="ak-client-box">
+      <div class="ak-client-text">
+        تعامل مميز ودقة في التنفيذ، الموقع ساعدنا في زيادة العملاء بشكل واضح خلال فترة قصيرة.
+      </div>
+      <div class="ak-client-name">— مؤسسة Vision</div>
+    </div>
+
+    <div class="ak-client-box">
+      <div class="ak-client-text">
+        دعم مستمر وجودة عالية في التصميم، تجربة احترافية أنصح بها بشدة لأي شركة.
+      </div>
+      <div class="ak-client-name">— Brand Studio</div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<section class="contact">
+
+  <div class="contact-content">
+
+    <h6>لنبدأ التعاون والإبداع</h6>
+
+    <h1>تواصل معنا.. هل أنت <br>
+        مستعد لبدء رحلتك الرقمية؟</h1>
+
+    <a href="contact.html" class="contact-btn">
+      ابدأ مشروعك الآن
+    </a>
+
+  </div>
+
+</section>
+<script>
+const cursor = document.querySelector(".cursor");
+const dot = document.querySelector(".cursor-dot");
+
+document.addEventListener("mousemove", (e)=>{
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+
+  dot.style.left = e.clientX + "px";
+  dot.style.top = e.clientY + "px";
+});
+
+/* تكبير عند الوقوف على عناصر */
+const hoverItems = document.querySelectorAll("a, button, .card");
+
+hoverItems.forEach(el=>{
+  el.addEventListener("mouseenter", ()=>{
+    cursor.classList.add("hover-effect");
+  });
+
+  el.addEventListener("mouseleave", ()=>{
+    cursor.classList.remove("hover-effect");
+  });
+});
+
+document.querySelectorAll(".faq-item").forEach(item => {
+  const btn = item.querySelector(".faq-question");
+
+  btn.addEventListener("click", () => {
+    item.classList.toggle("active");
+  });
+});
+
+
+const menuBtn = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+const dropdown = document.querySelector(".has-dropdown");
+
+menuBtn.onclick = () => {
+  nav.classList.toggle("active");
+};
+
+// فتح الخدمات بالموبايل
+dropdown.onclick = () => {
+  dropdown.classList.toggle("active");
+};
+
+function toggle(btn){
+  btn.classList.toggle("active");
+}
+
+function getSelected(){
+  let items = document.querySelectorAll(".opt.active");
+  return Array.from(items).map(b => b.innerText).join(", ");
+}
+
+function sendWhatsApp(){
+
+  let name = document.getElementById("name").value;
+  let company = document.getElementById("company").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+
+  let services = getSelected();
+
+  let text = `
+📩 طلب جديد
+👤 الاسم: ${name}
+🏢 الشركة: ${company}
+📞 الهاتف: ${phone}
+📧 البريد: ${email}
+
+💼 الخدمات: ${services}
+
+💬 الرسالة: ${message}
+`;
+
+  let url = "https://wa.me/2010787653758?text=" + encodeURIComponent(text);
+
+  window.open(url, "_blank");
+}
+
+
+let images = [
+  "process_1.png",
+  "imeg (11).png",
+  "process_3.png"
+];
+
+function changeStep(index){
+
+  let boxes = document.querySelectorAll(".box");
+
+  boxes.forEach(box => box.classList.remove("active"));
+
+  boxes[index].classList.add("active");
+
+  document.getElementById("mainImg").src = images[index];
+}
+
+function toggle(el){
+
+  let item = el.parentElement;
+  let desc = item.querySelector(".ak-desc");
+
+  // toggle active
+  el.classList.toggle("active");
+
+  // toggle show class
+  desc.classList.toggle("show");
+
+}
+</script>
+<footer class="footer">
+
+  <!-- يمين -->
+  <div class="footer-right">
+
+    <img src="Asset 1.png" class="logo">
+
+    <div class="contact-info">
+      <p>📧 email@example.com</p>
+      <p>📞 +20 123 456 789</p>
+    </div>
+
+<div class="social">
+
+  <h3>تابعنا على</h3>
+
+  <a class="fb" href="https://www.facebook.com/share/1Nt1BQyPxJ/?mibextid=wwXIfr" target="_blank">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+
+  <a class="ig" href="https://www.instagram.com/_0mada_?igsh=MTdqeWltM2swZXJ3OA%3D%3D&utm_source=qr" target="_blank">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a class="tt" href="https://www.tiktok.com" target="_blank">
+    <i class="fa-brands fa-tiktok"></i>
+  </a>
+
+  <a class="li" href="https://www.linkedin.com" target="_blank">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+
+  <a class="yt" href="https://www.youtube.com" target="_blank">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+</div>
+
+  </div>
+
+  <!-- وسط -->
+  <div class="footer-center">
+
+    <h3>الخدمات التي نقدمها</h3>
+   <ul>
+  
+  <li><a href="Websites.html"> المواقع</a></li>
+  <li><a href="Stores.html"> متاجر</a></li>
+  <li><a href="Apps.html"> ابلكيشن</a></li>
+  <li><a href="Cybersecurity.html"> الامن السيبراني</a></li>
+  <li><a href="VisualProduction.html">إنتاج البصري</a></li>
+  <li><a href="AccountManagement.html">إدارة الحسابات السوشيال ميديا</a></li>
+  <li><a href="visual.html">الهوية البصرية</a></li>
+  <li><a href="graphic.html">جرافيك </a></li>
+</ul>
+
+  </div>
+
+  <!-- شمال -->
+  <div class="footer-left">
+
+    <h3>📍 العنوان</h3>
+
+    <p>  الشرقية_كفر الصقر</p>
+
+    <h4>ساعات العمل</h4>
+    <p>من 9 صباحًا إلى 6 مساءً</p>
+
+  </div>
+
+</footer>
+</body>
+</html>
